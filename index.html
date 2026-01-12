@@ -1,0 +1,86 @@
+import tkinter as tk
+import random
+import time
+
+# 开头提示
+print("给吴建金的祝福")
+
+# 温馨祝福列表（统一为完整称呼“吴建金”）
+warm_words = [
+    "吴建金，早安，愿你开启充满阳光的一天！",
+    "吴建金，记得好好吃饭，照顾好自己哦~",
+    "吴建金，天冷了，多穿点衣服，别着凉啦。",
+    "吴建金，多喝水，保持满满的活力！",
+    "吴建金，累了就休息一下，别给自己太大压力。",
+    "吴建金，你值得被世界温柔以待，要天天开心呀！",
+    "吴建金，不管遇到什么，记得你不是一个人，我一直在。",
+    "吴建金，愿你所有的努力都不被辜负，一切顺遂。",
+    "吴建金，偶尔放慢脚步，发现生活中的小美好。",
+    "吴建金，好好爱自己，你已经很棒了！",
+    "吴建金，睡前泡泡脚，一夜好眠到天亮~",
+    "吴建金，出门记得带伞，别被突如其来的雨淋湿啦。",
+    "吴建金，多吃水果，补充维生素，身体棒棒的！",
+    "吴建金，工作再忙，也要记得按时吃饭哦。",
+    "吴建金，保持微笑，你笑起来的样子真的很治愈。",
+    "吴建金，遇到困难别焦虑，慢慢解决，你可以的！",
+    "吴建金，每天都有小惊喜在等你发现呢。",
+    "吴建金，和喜欢的人聊聊天，心情会更舒畅哦。",
+    "吴建金，偶尔犯点小错没关系，下次改进就好。",
+    "吴建金，愿你一路繁花，所遇皆温柔。",
+    "吴建金，别忘了吃早餐，开启活力满满的一天。",
+    "吴建金，天冷时，来杯热饮暖暖心吧。",
+    "吴建金，久坐后记得起身活动一下，伸伸懒腰。",
+    "吴建金，睡前听听轻音乐，助你一夜好眠。",
+    "吴建金，别太苛责自己，你已经做得很好了。",
+    "吴建金，有空多出去散散步，看看风景，放松心情。",
+    "吴建金，和朋友聊聊天，分享彼此的近况，很治愈哦。",
+    "吴建金，给自己一点时间，做一件喜欢的小事。",
+    "吴建金，你真的很优秀，要相信自己的价值。",
+    "吴建金，无论何时，都要记得保持一颗善良的心。",
+    "吴建金，好好享受当下的每一刻，它很珍贵。"
+]
+
+class WarmPopup:
+    def __init__(self, root, text):
+        self.root = root
+        self.root.overrideredirect(True)  # 去除窗口边框
+        self.root.attributes('-topmost', True)  # 窗口置顶
+        self.root.attributes('-alpha', 0.9)  # 窗口透明度
+
+        # 随机设置窗口大小
+        self.width = random.randint(200, 300)
+        self.height = random.randint(100, 150)
+        # 随机设置窗口位置（基于屏幕大小）
+        screen_width = root.winfo_screenwidth()
+        screen_height = root.winfo_screenheight()
+        x = random.randint(0, screen_width - self.width)
+        y = random.randint(0, screen_height - self.height)
+        self.root.geometry(f"{self.width}x{self.height}+{x}+{y}")
+
+        # 随机设置背景颜色
+        bg_color = f"#{random.randint(0, 255):02x}{random.randint(0, 255):02x}{random.randint(0, 255):02x}"
+        self.label = tk.Label(self.root, text=text, font=("微软雅黑", 12), bg=bg_color, fg="white", wraplength=self.width-20, padx=10, pady=10)
+        self.label.pack(fill=tk.BOTH, expand=True)
+
+        # 绑定关闭事件，点击窗口任意位置关闭
+        self.root.bind("<Button-1>", self.close)
+        # 设置自动关闭时间（随机3-8秒）
+        self.root.after(random.randint(3000, 8000), self.root.destroy)
+
+    def close(self, event):
+        self.root.destroy()
+
+def show_popup(text):
+    root = tk.Tk()
+    app = WarmPopup(root, text)
+    root.mainloop()
+
+# 循环显示温馨祝福弹窗
+for _ in range(10):
+    word = random.choice(warm_words)
+    show_popup(word)
+    time.sleep(1)
+
+# 结尾专属祝福弹窗
+show_popup("来自邢钧杰的祝福")
+print("来自邢钧杰的祝福")
